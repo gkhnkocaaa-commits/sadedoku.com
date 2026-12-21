@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SadeDoku | Hikayemiz</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #F9F7F4; color: #2A2A2A; line-height: 1.6; }
+    
+    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 4%; }
+    .logo { font-size: 24px; font-weight: 500; font-family: Georgia, serif; text-decoration: none; color: #2A2A2A; }
+    nav { display: flex; gap: 32px; align-items: center; }
+    nav a { text-decoration: none; color: #2A2A2A; font-size: 15px; }
+    .cart-icon { font-size: 18px; }
+
+    .hero-section { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1320px; margin: 60px auto 100px; padding: 0 4%; align-items: center; }
+    .story-content h1 { font-family: Georgia, serif; font-size: 38px; font-weight: 400; margin-bottom: 24px; }
+    .story-content p { font-size: 18px; line-height: 1.75; margin-bottom: 20px; color: #3A3A3A; max-width: 580px; }
+    .video-container { width: 100%; border-radius: 8px; overflow: hidden; background-color: #EFECE8; }
+    video { width: 100%; display: block; border-radius: 8px; }
+
+    .green-strip { background-color: #B8C6B6; padding: 56px 4%; width: 100%; display: flex; justify-content: center; }
+    .strip-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; max-width: 1320px; width: 100%; }
+    .pillar h3 { font-size: 18px; font-weight: 800; color: #000000; margin-bottom: 12px; font-family: Georgia, serif; }
+    .pillar p { font-size: 15px; color: #222222; line-height: 1.6; }
+
+    @media (max-width: 992px) {
+      .hero-section { grid-template-columns: 1fr; gap: 40px; margin: 40px auto; }
+      .strip-container { grid-template-columns: 1fr; gap: 32px; }
+      nav { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">SadeDoku</a>
+    <nav>
+      <a href="#">Ürünler</a>
+      <a href="#">Hikayemiz</a>
+      <a href="#">İletişim</a>
+      <a href="#" class="cart-icon">🛒</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="story-content">
+        <h1>Hikayemiz</h1>
+        <p>İstanbul'da küçük bir atölyede pamuk ipliğiyle, iğne iplik nasıl işlenir öğrenerek başladık. Tek derdimiz, hızlıca tüketilen değil; teninizde zamanla yumuşayıp hatıra kalan parçalar üretmekti.</p>
+        <p>Dokuduğumuz her ilmekte o günün zanaatını bugüne taşıyoruz. Gelecekte de doğaya ve insana saygıyı merkeze alarak, daha az ama daha nitelikli üretimle bu dokuyu kuşaklar boyu korumayı hedefliyoruz.</p>
+      </div>
+      <div class="video-container">
+        <video autoplay loop muted playsinline>
+          <source src="pamuktan-coraba.mp4" type="video/mp4">
+          Tarayıcınız video etiketini desteklemiyor.
+        </video>
+      </div>
+    </section>
+
+    <section class="green-strip">
+      <div class="strip-container">
+        <div class="pillar">
+          <h3>Doğal Malzeme</h3>
+          <p>Nefes alan iplikler ve tene dost dokularla, gün boyu varlığını unutturan rahatlık.</p>
+        </div>
+        <div class="pillar">
+          <h3>Ölçülü Üretim</h3>
+          <p>Gereksiz stoktan kaçınarak, her parçayı küçük partiler halinde ve özenle hazırlama.</p>
+        </div>
+        <div class="pillar">
+          <h3>Sade Duruş</h3>
+          <p>Hızlı tüketim ve geçici trendler yerine, her mevsime uyan uzun ömürlü parçalar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
