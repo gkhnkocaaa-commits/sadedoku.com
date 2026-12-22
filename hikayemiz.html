@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SadeDoku — Hikayemiz</title>
-    <!-- Tailwind CSS ve Fontlar -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -18,74 +17,138 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        cream: '#FAF6F0',
-                        ink: '#1A2318',
-                        olive: '#3D4E3A',
-                        goldOlive: '#7A6B4A',
-                        muted: '#5A6355'
+                        ivory: '#FAF5EE',
+                        linen: '#EFE8DC',
+                        borderSoft: '#DED4C4',
+                        ink: '#213026',
+                        muted: '#536258',
+                        forest: '#3E5341',
+                        forestDeep: '#2F4032',
+                        terracotta: '#B56B54'
                     }
                 }
             }
         }
     </script>
-</head>
-<body class="bg-cream text-ink font-sans flex flex-col min-h-screen">
+    <style>
+        /* Hafif dokuma ve fildişi arka plan dokusu */
+        .page-bg {
+            background-color: #FAF5EE;
+            background-image:
+                radial-gradient(rgba(181, 107, 84, 0.05) 1px, transparent 0),
+                radial-gradient(rgba(62, 83, 65, 0.05) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
 
-    <!-- Üst Menü (Navigation) -->
-    <header class="w-full bg-cream/90 backdrop-blur-md sticky top-0 z-50 border-b border-[#EAE3D5]">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="index.html" class="font-serif text-2xl font-bold tracking-tight hover:opacity-80 transition-opacity">SadeDoku</a>
-            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium tracking-wide">
-                <a href="index.html" class="hover:text-olive transition-colors">Koleksiyon</a>
-                <a href="index.html#coraplar" class="hover:text-olive transition-colors">Çoraplar</a>
-                <a href="index.html#sapka" class="hover:text-olive transition-colors">Şapkalar</a>
-                <a href="index.html#kombin" class="hover:text-olive transition-colors">Kombin Yap</a>
-                <a href="index.html#lansman" class="hover:text-olive transition-colors">Lansman</a>
-                <a href="hikayemiz.html" class="text-ink font-semibold border-b-2 border-ink pb-1">Hikayemiz</a>
-                <a href="index.html#iletisim" class="hover:text-olive transition-colors">İletişim</a>
-                <a href="index.html#sepet" class="hover:text-olive transition-colors ml-2">
-                    <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
-                </a>
+        /* Alt yeşil bant için narin dokuma çizgileri */
+        .weave-band {
+            background-color: #3E5341;
+            background-image:
+                repeating-linear-gradient(90deg, rgba(250, 245, 238, 0.05) 0px, rgba(250, 245, 238, 0.05) 1px, transparent 1px, transparent 14px),
+                repeating-linear-gradient(0deg, rgba(250, 245, 238, 0.04) 0px, rgba(250, 245, 238, 0.04) 1px, transparent 1px, transparent 14px);
+        }
+    </style>
+</head>
+<body class="page-bg text-ink font-sans flex flex-col min-h-screen antialiased relative overflow-x-hidden">
+
+    <!-- Köşelerde narin botanik / pamuk dalı silüetleri -->
+    <svg class="pointer-events-none fixed -left-10 bottom-16 w-64 h-64 text-forest/[0.08] select-none z-0" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <path d="M25 200C55 150 95 105 165 45" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M88 122C68 116 55 103 52 84C72 86 85 99 88 122Z" fill="currentColor"/>
+        <path d="M118 90C114 68 122 52 138 42C143 60 136 77 118 90Z" fill="currentColor"/>
+        <circle cx="152" cy="54" r="14" fill="currentColor"/>
+        <circle cx="171" cy="48" r="11" fill="currentColor"/>
+        <circle cx="163" cy="67" r="12" fill="currentColor"/>
+    </svg>
+
+    <svg class="pointer-events-none fixed -right-12 top-24 w-72 h-72 text-terracotta/[0.07] select-none z-0" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path d="M210 30C165 75 125 115 65 185" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M144 96C164 98 179 110 185 128C165 128 150 116 144 96Z" fill="currentColor"/>
+        <path d="M112 132C116 154 108 171 91 182C86 163 93 145 112 132Z" fill="currentColor"/>
+    </svg>
+
+    <!-- Üst Menü -->
+    <header class="w-full bg-ivory/90 backdrop-blur-md sticky top-0 z-50 border-b border-borderSoft">
+        <div class="w-full px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+            <a href="index.html" class="font-serif text-2xl lg:text-[26px] font-medium tracking-tight text-ink hover:opacity-80 transition-opacity shrink-0">
+                SadeDoku
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-[13px] uppercase tracking-[0.12em] font-medium text-muted">
+                <a href="index.html" class="hover:text-ink transition-colors">Koleksiyon</a>
+                <a href="index.html#coraplar" class="hover:text-ink transition-colors">Çoraplar</a>
+                <a href="index.html#sapka" class="hover:text-ink transition-colors">Şapkalar</a>
+                <a href="index.html#kombin" class="hover:text-ink transition-colors">Kombin Yap</a>
+                <a href="index.html#lansman" class="hover:text-ink transition-colors">Lansman</a>
+                <a href="hikayemiz.html" class="text-ink border-b-2 border-forest pb-0.5">Hikayemiz</a>
             </nav>
-            <!-- Mobil Hamburger -->
-            <button class="md:hidden" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+
+            <div class="hidden md:flex items-center gap-5 shrink-0 text-ink">
+                <a href="index.html#iletisim" class="text-[13px] uppercase tracking-[0.12em] font-medium text-muted hover:text-ink transition-colors">
+                    İletişim
+                </a>
+                <a href="index.html#sepet" class="hover:text-terracotta transition-colors" aria-label="Sepet">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <button class="md:hidden p-2 rounded-sm hover:bg-linen transition-colors" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menü">
+                <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                </svg>
             </button>
         </div>
-        <!-- Mobil Menü Listesi -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-[#EAE3D5] px-6 py-4 flex flex-col gap-3 font-medium">
-            <a href="index.html" class="py-1">Koleksiyon</a>
-            <a href="index.html#coraplar" class="py-1">Çoraplar</a>
-            <a href="index.html#sapka" class="py-1">Şapkalar</a>
-            <a href="index.html#kombin" class="py-1">Kombin Yap</a>
-            <a href="index.html#lansman" class="py-1">Lansman</a>
-            <a href="hikayemiz.html" class="py-1 text-olive font-bold border-l-2 border-olive pl-2">Hikayemiz</a>
-            <a href="index.html#iletisim" class="py-1">İletişim</a>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-borderSoft px-6 py-4 flex flex-col gap-3 text-sm uppercase tracking-[0.12em]">
+            <a href="index.html" class="py-1 text-muted hover:text-ink">Koleksiyon</a>
+            <a href="index.html#coraplar" class="py-1 text-muted hover:text-ink">Çoraplar</a>
+            <a href="index.html#sapka" class="py-1 text-muted hover:text-ink">Şapkalar</a>
+            <a href="index.html#kombin" class="py-1 text-muted hover:text-ink">Kombin Yap</a>
+            <a href="index.html#lansman" class="py-1 text-muted hover:text-ink">Lansman</a>
+            <a href="hikayemiz.html" class="py-1 text-ink font-medium border-l-2 border-forest pl-2.5">Hikayemiz</a>
+            <a href="index.html#iletisim" class="py-1 text-muted hover:text-ink">İletişim</a>
         </div>
     </header>
 
-    <!-- Ana İçerik Bölümü -->
-    <main class="flex-grow max-w-7xl mx-auto px-6 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-        <!-- Sol Metin Alanı (5 Kolon) -->
-        <div class="lg:col-span-5 flex flex-col gap-6">
-            <span class="text-xs font-semibold tracking-widest text-goldOlive uppercase">Zanaat ve Doğallık</span>
-            <h1 class="font-serif text-4xl lg:text-5xl font-bold tracking-tight text-ink">Hikayemiz</h1>
-            <p class="text-[15px] lg:text-[16px] leading-relaxed text-muted font-normal">
+    <!-- Ana İçerik -->
+    <main class="relative z-10 flex-grow w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Sol Metin Alanı -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+                <span class="w-7 h-px bg-terracotta"></span>
+                <span class="text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
+                    Zanaat ve Doğallık • Sadece Pamuk
+                </span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.015em] text-ink">
+                Hikayemiz
+            </h1>
+
+            <p class="text-[16px] lg:text-[17px] leading-[1.82] text-muted font-normal">
                 İstanbul'da küçük bir atölyede pamuk ipliğiyle, iğne iplik nasıl işlenir öğrenerek başladık. Tek derdimiz, hızlıca tüketilen değil; teninizde zamanla yumuşayıp hatıra kalan parçalar üretmekti.
             </p>
-            <p class="text-[15px] lg:text-[16px] leading-relaxed text-muted font-normal">
+
+            <p class="text-[16px] lg:text-[17px] leading-[1.82] text-muted font-normal">
                 Dokuduğumuz her ilmekte o günün zanaatını bugüne taşıyoruz. Gelecekte de doğaya ve insana saygıyı merkeze alarak, daha az ama daha nitelikli üretimle bu dokuyu kuşaklar boyu korumayı hedefliyoruz.
             </p>
-            <div class="mt-2">
-                <span class="inline-flex items-center bg-[#EFEAE0] text-[#655843] text-xs font-medium px-4 py-2 rounded-full border border-[#DFD8CC]">
+
+            <div class="pt-1">
+                <span class="inline-flex items-center gap-2 bg-ivory/90 text-forest text-xs font-medium tracking-wide px-4 py-2 rounded-full border border-borderSoft shadow-[0_1px_2px_rgba(33,48,38,0.04)]">
+                    <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0c-2-3-5-4-8-3 0 3 2 6 8 6m0 0c2-3 5-4 8-3 0 3-2 6-8 6"/>
+                    </svg>
                     Zanaatın İzinde • Sadelik ve Doku
                 </span>
             </div>
         </div>
 
-        <!-- Sağ Video Alanı (7 Kolon - Büyük ve Görkemli) -->
+        <!-- Sağ Video Alanı -->
         <div class="lg:col-span-7 w-full">
-            <div class="relative aspect-video w-full rounded-2xl overflow-hidden shadow-xl border border-[#E1D9CC] bg-[#E5DFD4]">
+            <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-borderSoft bg-linen shadow-[0_14px_34px_rgba(33,48,38,0.10)]">
                 <video class="w-full h-full object-cover" autoplay loop muted playsinline controls>
                     <source src="pamuktan-coraba.mp4" type="video/mp4">
                     Tarayıcınız video etiketini desteklemiyor.
@@ -94,20 +157,20 @@
         </div>
     </main>
 
-    <!-- Alt Yeşil Banner Bölümü -->
-    <section class="bg-olive text-cream w-full py-12 mt-auto">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
-            <div>
-                <h3 class="font-serif text-lg font-bold mb-2">Doğal Malzeme</h3>
-                <p class="text-sm text-[#E6EBE4] leading-relaxed font-light">Nefes alan iplikler ve tene dost dokularla, gün boyu varlığını unutturan rahatlık.</p>
+    <!-- Alt Bant -->
+    <section class="weave-band relative z-10 text-ivory w-full py-12 lg:py-14 mt-auto border-t border-forestDeep">
+        <div class="w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-3 gap-9 lg:gap-12 md:divide-x md:divide-ivory/15">
+            <div class="md:pr-6">
+                <h2 class="font-serif text-xl font-medium tracking-wide text-ivory mb-2">Doğal Malzeme</h2>
+                <p class="text-[15px] text-ivory/85 leading-[1.75] font-light">Nefes alan iplikler ve tene dost dokularla, gün boyu varlığını unutturan rahatlık.</p>
             </div>
-            <div>
-                <h3 class="font-serif text-lg font-bold mb-2">Ölçülü Üretim</h3>
-                <p class="text-sm text-[#E6EBE4] leading-relaxed font-light">Gereksiz stoktan kaçınarak, her parçayı küçük partiler halinde ve özenle hazırlama.</p>
+            <div class="md:px-8">
+                <h2 class="font-serif text-xl font-medium tracking-wide text-ivory mb-2">Ölçülü Üretim</h2>
+                <p class="text-[15px] text-ivory/85 leading-[1.75] font-light">Gereksiz stoktan kaçınarak, her parçayı küçük partiler halinde ve özenle hazırlama.</p>
             </div>
-            <div>
-                <h3 class="font-serif text-lg font-bold mb-2">Sade Duruş</h3>
-                <p class="text-sm text-[#E6EBE4] leading-relaxed font-light">Hızlı tüketim ve geçici trendler yerine, her mevsime uyan uzun ömürlü parçalar.</p>
+            <div class="md:pl-8">
+                <h2 class="font-serif text-xl font-medium tracking-wide text-ivory mb-2">Sade Duruş</h2>
+                <p class="text-[15px] text-ivory/85 leading-[1.75] font-light">Hızlı tüketim ve geçici trendler yerine, her mevsime uyan uzun ömürlü parçalar.</p>
             </div>
         </div>
     </section>
