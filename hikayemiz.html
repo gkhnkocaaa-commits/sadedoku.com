@@ -18,7 +18,9 @@
       --muted: #4E5E53;
       --forest: #2F4738;
       --forest-dark: #223529;
-      --accent: #A96A55;
+      --terracotta: #C67A63;
+      --terracotta-soft: rgba(198, 122, 99, 0.32);
+      --sage-soft: rgba(47, 71, 56, 0.16);
     }
 
     * {
@@ -35,12 +37,12 @@
       color: var(--text);
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 6% 92%, rgba(47, 71, 56, 0.12) 0, rgba(47, 71, 56, 0) 320px),
-        radial-gradient(circle at 95% 12%, rgba(47, 71, 56, 0.10) 0, rgba(47, 71, 56, 0) 310px),
-        radial-gradient(circle at 86% 84%, rgba(169, 106, 85, 0.08) 0, rgba(169, 106, 85, 0) 260px);
+        radial-gradient(circle at 8% 88%, rgba(47, 71, 56, 0.08) 0, rgba(47, 71, 56, 0) 320px),
+        radial-gradient(circle at 92% 16%, rgba(198, 122, 99, 0.08) 0, rgba(198, 122, 99, 0) 300px);
       overflow-x: hidden;
     }
 
+    /* Üst Menü - Tam Kenarlara Yaslı */
     header {
       position: sticky;
       top: 0;
@@ -52,8 +54,6 @@
 
     .nav-wrap {
       width: 100%;
-      max-width: 1440px;
-      margin: 0 auto;
       padding: 0 36px;
       height: 76px;
       display: flex;
@@ -69,6 +69,7 @@
       color: var(--ink);
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -87,6 +88,7 @@
       font-weight: 500;
       padding-bottom: 6px;
       border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
     }
 
     .nav-links a:hover,
@@ -99,8 +101,9 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-right a {
@@ -147,9 +150,19 @@
       padding: 4px 0;
     }
 
+    /* Ana Alan ve Dekoratif Arka Plan Çizimleri */
     main {
       position: relative;
       flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .main-inner {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 1360px;
       margin: 0 auto;
@@ -160,30 +173,69 @@
       align-items: center;
     }
 
-    .botanical {
+    .deco {
       position: absolute;
       pointer-events: none;
-      color: rgba(47, 71, 56, 0.11);
-      z-index: 0;
-    }
-
-    .botanical-tr {
-      top: 10px;
-      right: -28px;
-      width: 260px;
-      height: 260px;
-    }
-
-    .botanical-bl {
-      bottom: 8px;
-      left: -34px;
-      width: 270px;
-      height: 270px;
-    }
-
-    .story-copy {
-      position: relative;
       z-index: 1;
+    }
+
+    .deco-tl-cotton {
+      top: 18px;
+      left: -18px;
+      width: 190px;
+      color: var(--terracotta-soft);
+    }
+
+    .deco-tl-spool {
+      top: 6px;
+      left: 118px;
+      width: 68px;
+      color: var(--terracotta-soft);
+      transform: rotate(-18deg);
+    }
+
+    .deco-bl-leaves {
+      bottom: -8px;
+      left: -12px;
+      width: 210px;
+      color: var(--sage-soft);
+    }
+
+    .deco-tr-leaves {
+      top: -6px;
+      right: 110px;
+      width: 180px;
+      color: var(--sage-soft);
+    }
+
+    .deco-tr-cotton {
+      top: 24px;
+      right: -20px;
+      width: 190px;
+      color: var(--terracotta-soft);
+    }
+
+    .deco-mr-spool {
+      bottom: 120px;
+      right: 8px;
+      width: 72px;
+      color: var(--terracotta-soft);
+      transform: rotate(22deg);
+    }
+
+    .deco-br-leaves {
+      bottom: -10px;
+      right: 18px;
+      width: 180px;
+      color: var(--sage-soft);
+    }
+
+    .deco-br-spool {
+      bottom: 10px;
+      right: 110px;
+      width: 64px;
+      color: var(--terracotta-soft);
+      transform: rotate(-28deg);
     }
 
     .eyebrow {
@@ -194,7 +246,7 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--terracotta);
       margin-bottom: 16px;
     }
 
@@ -203,7 +255,7 @@
       content: "";
       width: 18px;
       height: 1px;
-      background: var(--accent);
+      background: var(--terracotta);
     }
 
     h1 {
@@ -236,9 +288,12 @@
       font-weight: 500;
     }
 
+    .badge svg {
+      color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
     .video-box {
-      position: relative;
-      z-index: 1;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 14px;
@@ -255,6 +310,7 @@
       display: block;
     }
 
+    /* Alt Koyu Yeşil Şerit */
     .pillars {
       background: var(--forest);
       border-top: 2px solid var(--forest-dark);
@@ -310,10 +366,21 @@
         align-items: center;
       }
 
-      main {
+      .nav-wrap {
+        padding: 0 20px;
+      }
+
+      .main-inner {
         grid-template-columns: 1fr;
         padding: 40px 20px;
         gap: 36px;
+      }
+
+      .deco-tl-spool,
+      .deco-tr-leaves,
+      .deco-mr-spool,
+      .deco-br-spool {
+        display: none;
       }
 
       .pillars {
@@ -380,40 +447,108 @@
   </header>
 
   <main>
-    <svg class="botanical botanical-tr" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-      <path d="M215 22C162 72 118 118 54 196" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      <path d="M152 86C174 84 193 96 202 116C180 119 162 108 152 86Z" fill="currentColor" />
-      <path d="M114 128C118 152 108 171 88 183C84 161 93 142 114 128Z" fill="currentColor" />
-      <circle cx="192" cy="48" r="14" fill="currentColor" />
-      <circle cx="210" cy="60" r="11" fill="currentColor" />
+    <!-- Sol Üst Pamuk Dalı -->
+    <svg class="deco deco-tl-cotton" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+      <path d="M12 205C22 150 42 95 72 35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 128C22 118 14 96 18 76C38 82 48 102 44 128Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="72" cy="36" r="14" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="90" cy="48" r="13" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="62" cy="54" r="12" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="48" cy="108" r="11" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="66" cy="96" r="11" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.22"/>
     </svg>
 
-    <svg class="botanical botanical-bl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-      <path d="M28 214C78 164 124 118 188 42" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      <path d="M88 152C66 154 48 142 39 122C61 119 79 130 88 152Z" fill="currentColor" />
-      <path d="M126 110C122 86 132 67 152 55C156 77 147 96 126 110Z" fill="currentColor" />
-      <circle cx="52" cy="186" r="15" fill="currentColor" />
-      <circle cx="34" cy="172" r="11" fill="currentColor" />
+    <!-- Sol Üst İplik Makarası -->
+    <svg class="deco deco-tl-spool" viewBox="0 0 80 100" fill="none" aria-hidden="true">
+      <rect x="14" y="10" width="52" height="10" rx="3" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+      <rect x="14" y="80" width="52" height="10" rx="3" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+      <rect x="20" y="20" width="40" height="60" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.1"/>
+      <line x1="20" y1="30" x2="60" y2="30" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="40" x2="60" y2="40" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="50" x2="60" y2="50" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="60" x2="60" y2="60" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="70" x2="60" y2="70" stroke="currentColor" stroke-width="1.1"/>
     </svg>
 
-    <section class="story-copy">
-      <div class="eyebrow">Zanaat ve Doğallık</div>
-      <h1>Hikayemiz</h1>
-      <p>
-        İstanbul'da küçük bir atölyede pamuk ipliğiyle, iğne iplik nasıl işlenir öğrenerek başladık. Tek derdimiz, hızlıca tüketilen değil; teninizde zamanla yumuşayıp hatıra kalan parçalar üretmekti.
-      </p>
-      <p>
-        Dokuduğumuz her ilmekte o günün zanaatını bugüne taşıyoruz. Gelecekte de doğaya ve insana saygıyı merkeze alarak, daha az ama daha nitelikli üretimle bu dokuyu kuşaklar boyu korumayı hedefliyoruz.
-      </p>
-      <div class="badge">Zanaatın İzinde • Sadelik ve Doku</div>
-    </section>
+    <!-- Sol Alt Yaprak Silüeti -->
+    <svg class="deco deco-bl-leaves" viewBox="0 0 220 200" fill="none" aria-hidden="true">
+      <path d="M18 190C52 138 92 94 148 48" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M62 128C40 120 28 100 32 78C54 84 66 104 62 128Z" fill="currentColor"/>
+      <path d="M96 96C94 72 108 54 130 46C132 70 118 88 96 96Z" fill="currentColor"/>
+      <path d="M84 144C108 148 128 138 140 118C116 112 96 122 84 144Z" fill="currentColor"/>
+    </svg>
 
-    <section class="video-box">
-      <video autoplay loop muted playsinline controls>
-        <source src="pamuktan-coraba.mp4" type="video/mp4" />
-        Tarayıcınız video etiketini desteklemiyor.
-      </video>
-    </section>
+    <!-- Sağ Üst Yaprak Silüeti -->
+    <svg class="deco deco-tr-leaves" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+      <path d="M190 12C140 28 96 46 42 74" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M138 30C128 12 110 6 92 12C102 30 120 36 138 30Z" fill="currentColor"/>
+      <path d="M98 48C106 66 98 84 80 94C72 76 80 58 98 48Z" fill="currentColor"/>
+    </svg>
+
+    <!-- Sağ Üst Pamuk Dalı -->
+    <svg class="deco deco-tr-cotton" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+      <path d="M168 205C156 150 138 96 108 36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="108" cy="38" r="14" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="90" cy="50" r="13" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="118" cy="56" r="12" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="132" cy="110" r="11" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.22"/>
+      <circle cx="114" cy="98" r="11" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.22"/>
+    </svg>
+
+    <!-- Sağ Orta İplik Makarası -->
+    <svg class="deco deco-mr-spool" viewBox="0 0 80 100" fill="none" aria-hidden="true">
+      <rect x="14" y="10" width="52" height="10" rx="3" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+      <rect x="14" y="80" width="52" height="10" rx="3" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+      <rect x="20" y="20" width="40" height="60" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.1"/>
+      <line x1="20" y1="30" x2="60" y2="30" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="40" x2="60" y2="40" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="50" x2="60" y2="50" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="60" x2="60" y2="60" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="70" x2="60" y2="70" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+
+    <!-- Sağ Alt Yaprak ve Makara -->
+    <svg class="deco deco-br-leaves" viewBox="0 0 200 180" fill="none" aria-hidden="true">
+      <path d="M180 172C150 120 124 80 86 38" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M138 106C160 98 172 78 168 56C146 64 134 84 138 106Z" fill="currentColor"/>
+      <path d="M110 76C112 52 98 34 76 26C74 50 88 68 110 76Z" fill="currentColor"/>
+    </svg>
+
+    <svg class="deco deco-br-spool" viewBox="0 0 80 100" fill="none" aria-hidden="true">
+      <rect x="14" y="10" width="52" height="10" rx="3" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+      <rect x="14" y="80" width="52" height="10" rx="3" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+      <rect x="20" y="20" width="40" height="60" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.1"/>
+      <line x1="20" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="44" x2="60" y2="44" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="56" x2="60" y2="56" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="20" y1="68" x2="60" y2="68" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+
+    <div class="main-inner">
+      <section class="story-copy">
+        <div class="eyebrow">Zanaat ve Doğallık</div>
+        <h1>Hikayemiz</h1>
+        <p>
+          İstanbul'da küçük bir atölyede pamuk ipliğiyle, iğne iplik nasıl işlenir öğrenerek başladık. Tek derdimiz, hızlıca tüketilen değil; teninizde zamanla yumuşayıp hatıra kalan parçalar üretmekti.
+        </p>
+        <p>
+          Dokuduğumuz her ilmekte o günün zanaatını bugüne taşıyoruz. Gelecekte de doğaya ve insana saygıyı merkeze alarak, daha az ama daha nitelikli üretimle bu dokuyu kuşaklar boyu korumayı hedefliyoruz.
+        </p>
+        <div class="badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0c-2-3-5-4-8-3 0 3 2 6 8 6m0 0c2-3 5-4 8-3 0 3-2 6-8 6"/>
+          </svg>
+          Zanaatın İzinde • Sadelik ve Doku
+        </div>
+      </section>
+
+      <section class="video-box">
+        <video autoplay loop muted playsinline controls>
+          <source src="pamuktan-coraba.mp4" type="video/mp4" />
+          Tarayıcınız video etiketini desteklemiyor.
+        </video>
+      </section>
+    </div>
   </main>
 
   <section class="pillars">
